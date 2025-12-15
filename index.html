@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Joy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: radial-gradient(circle at center, #0f0f14, #050508);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* soft floating light */
+body::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 200, 220, 0.12);
+  filter: blur(120px);
+  animation: float 10s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%   { transform: translate(-50px, -30px); }
+  50%  { transform: translate(50px, 30px); }
+  100% { transform: translate(-50px, -30px); }
+}
+
+.text {
+  position: relative;
+  color: #f5e9f0;
+  font-family: "Times New Roman", serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  text-align: center;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  animation:
+    fadeIn 4s ease forwards,
+    breathe 6s ease-in-out infinite;
+}
+
+/* slow reveal */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* heartbeat-like breathing */
+@keyframes breathe {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(255,180,200,0.2);
+    transform: scale(1);
+  }
+  50% {
+    text-shadow: 0 0 18px rgba(255,180,200,0.6);
+    transform: scale(1.03);
+  }
+}
+</style>
+</head>
+
+<body>
+  <div class="text">
+    Joy of soul, heartbeats under affections
+  </div>
+</body>
+</html>
